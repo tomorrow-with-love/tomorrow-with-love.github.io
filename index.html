@@ -209,60 +209,36 @@ html:not(:has(.wp-site-blocks)):has(.rtd){background:#0f0820;color-scheme:dark}b
 .k-list span{overflow-wrap:anywhere;font-size:18px}.k-say{min-height:1.6em;margin:12px 0 0;color:var(--gold)}.k-say.bad{color:#ffb3a7}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style><header class="rtd-hero"><p class="rtd-kicker rtd-add">ToMorrow, with Love</p><h1>Who may send to Exile Island</h1><div class="what"><p>The people on this list can send someone to Exile Island in ToMorrow, with Love, let them come back, and see who is in the room. They can do nothing else, and nobody can send you.</p></div></header>
-<section id="work" hidden>
-<h2>Add somebody</h2>
-<form id="add" class="k-row"><label for="name" style="flex:1 1 100%">Their VRChat name, exactly as it shows over their head</label><input class="k-in" id="name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"><button class="k-b" id="go">Add</button></form>
+<section id="work">
+<h2>Add or remove somebody</h2>
+<form id="add" class="k-row"><label for="name" style="flex:1 1 100%">Their VRChat name, exactly as it shows over their head</label><input class="k-in" id="name" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"><button class="k-b" id="go">Add</button><button class="k-b soft" id="off" type="button">Remove</button></form>
 <p class="k-say" id="say" role="status" aria-live="polite"></p>
+<p>GitHub opens with the change filled in. Press its green button, <strong>Commit changes</strong>, and once more in the small window. That is all.</p>
 <h2>On the list</h2><p id="none">Nobody yet. Only you can send.</p><ul class="k-list" id="list"></ul>
+<p>The list online holds numbers, no names. The names you see here are kept on this device; on another device the same people show as numbers, and typing a name there still finds them.</p>
 <p>A change reaches every open room in about a quarter of an hour. If somebody changes their VRChat name, add the new one and remove the old one.</p>
-<p><button class="k-b soft" id="forget">Forget the key on this device</button></p>
-</section>
-<section id="first" hidden>
-<h2>One time on this device: your key</h2>
-<p>The key lets this page write the list, and nothing else of yours. It stays on this device.</p>
-<ol>
-<li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, new key</a>. Name it <strong>keepers</strong>.</li>
-<li>Resource owner: <strong>tomorrow-with-love</strong>. Expiration: <strong>No expiration</strong>, or the longest there is.</li>
-<li>Repository access: <strong>Only select repositories</strong>, then <strong>tomorrow-with-love.github.io</strong>.</li>
-<li>Permissions, Repository permissions, <strong>Contents: Read and write</strong>.</li>
-<li>Generate, copy it, and paste it here. For your phone, use the same key again, so keep it in your password manager.</li>
-</ol>
-<form id="keyform" class="k-row"><label for="key" style="flex:1 1 100%">Your key</label><input class="k-in" id="key" type="password" autocomplete="off"><button class="k-b">Save on this device</button></form>
-<p class="k-say" id="say2" role="status" aria-live="polite"></p>
 </section>
 <noscript><p>This page needs JavaScript.</p></noscript>
 <script>
 (function(){
 'use strict';
-var API='https://api.github.com/repos/tomorrow-with-love/tomorrow-with-love.github.io/contents/keepers.txt',K='keepers.key',$=function(i){return document.getElementById(i)},key='',names=[],strange=[],sha=null,busy=false;
+var REPO='tomorrow-with-love/tomorrow-with-love.github.io',K0='keepers.names',$=function(i){return document.getElementById(i)},names={},rows=[];
 // the same two numbers as Print961() in MorrowPeople953.cs: the front of SHA-256 over the letters (UTF-16)
 var K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];
 function print(name){var s='keeper:'+name,n=(s.length*2+72)>>6,last=n*32-1,H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],w=[],i,q,T=function(x,r){return(x>>>r|x<<(32-r))>>>0},half=function(k){return k<s.length?s.charCodeAt(k):k===s.length?0x8000:k===last?s.length*16:0};for(q=0;q<n;q++){for(i=0;i<16;i++)w[i]=(half(q*32+i*2)*65536+half(q*32+i*2+1))>>>0;for(;i<64;i++){var x=w[i-15],y=w[i-2];w[i]=(w[i-16]+((T(x,7)^T(x,18)^x>>>3)>>>0)+w[i-7]+((T(y,17)^T(y,19)^y>>>10)>>>0))>>>0}var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];for(i=0;i<64;i++){var u=(h+((T(e,6)^T(e,11)^T(e,25))>>>0)+((g^e&(f^g))>>>0)+K[i]+w[i])>>>0,v=(((T(a,2)^T(a,13)^T(a,22))>>>0)+((a&b|c&(a|b))>>>0))>>>0;h=g;g=f;f=e;e=(d+u)>>>0;d=c;c=b;b=a;a=(u+v)>>>0}[a,b,c,d,e,f,g,h].forEach(function(z,j){H[j]=(H[j]+z)>>>0})}return(H[0]&0x7fffffff)+' '+(H[1]&0x7fffffff)}
-function b64(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
-function un64(s){s=atob(s.replace(/\s/g,''));var u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
-// the readable names travel in the same file, locked with the key: only a device that has it can read them
-function lock(salt){return crypto.subtle.importKey('raw',new TextEncoder().encode(key),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
-function hide(list){var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));return lock(salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(list)))}).then(function(c){var u=new Uint8Array(28+c.byteLength);u.set(salt);u.set(iv,16);u.set(new Uint8Array(c),28);return b64(u)})}
-function show(t){var u=un64(t);return lock(u.slice(0,16)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(16,28)},k,u.slice(28))}).then(function(p){return JSON.parse(new TextDecoder().decode(p))})}
-function call(how,body){return fetch(API+(how==='GET'?'?now='+Date.now():''),{method:how,cache:'no-store',headers:{'Authorization':'Bearer '+key,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body:body?JSON.stringify(body):undefined})}
-function say(t,bad,where){var e=$(where||'say');e.textContent=t;e.className='k-say'+(bad?' bad':'')}
-function why(s){return !s?'No connection just now. Nothing was changed, please try again.':s===401?'GitHub does not take this key any more. Forget it below and make a new one.':s===403||s===404?'This key may not write the list. It needs the repository tomorrow-with-love.github.io and Contents: Read and write.':s===409||s===422?'The list was changed on another device just now. I have read it again, please try once more.':'GitHub did not answer as it should ('+s+'). Nothing was changed.'}
-function read(){return call('GET').then(function(r){if(!r.ok)throw {s:r.status};return r.json()}).then(function(j){sha=j.sha;var t=new TextDecoder().decode(un64(j.content)).replace(/\r/g,'').split('\n'),prints=[],locked='';
- t.forEach(function(l){l=l.trim();if(/^\d+ \d+$/.test(l))prints.push(l);else if(l.indexOf('names ')===0)locked=l.slice(6)});
- return (locked?show(locked).catch(function(){return null}):Promise.resolve([])).then(function(n){names=(n||[]).filter(function(x){return prints.indexOf(print(x))>=0});var known=names.map(print);strange=prints.filter(function(p){return known.indexOf(p)<0});draw()})})}
-function write(next,odd,done){if(busy)return;busy=true;$('go').disabled=true;say('Writing the list');
- return Promise.resolve().then(function(){return hide(next)}).then(function(l){var t='keepers 1\n'+next.map(print).concat(odd).join('\n')+(next.length+odd.length?'\n':'')+'names '+l+'\nend\n';return call('PUT',{message:'list',content:b64(new TextEncoder().encode(t)),sha:sha,committer:{name:'keeper',email:'keeper@tomorrow-with-love.invalid'},author:{name:'keeper',email:'keeper@tomorrow-with-love.invalid'}})})
- .then(function(r){if(!r.ok)throw {s:r.status};return r.json()}).then(function(j){sha=j.content.sha;names=next;strange=odd;draw();say(done)})
- .catch(function(e){say(why(e&&e.s),true);if(e&&(e.s===409||e.s===422))return read().catch(function(){})}).then(function(){busy=false;$('go').disabled=false})}
-function draw(){var u=$('list');u.textContent='';names.slice().sort(function(a,b){return a.localeCompare(b)}).forEach(function(n){var li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent=n;b.className='k-b soft';b.textContent='Remove';b.setAttribute('aria-label','Remove '+n);b.onclick=function(){write(names.filter(function(x){return x!==n}),strange,n+' is off the list.')};li.appendChild(s);li.appendChild(b);u.appendChild(li)});
- strange.forEach(function(p){var li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent='Somebody added with another key';b.className='k-b soft';b.textContent='Remove';b.onclick=function(){write(names,strange.filter(function(x){return x!==p}),'Removed.')};li.appendChild(s);li.appendChild(b);u.appendChild(li)});$('none').hidden=names.length+strange.length>0}
-function open_(){if(!(window.crypto&&crypto.subtle)){$('first').hidden=false;say('Open this page by its https address, here it cannot lock the names.',true,'say2');return}$('first').hidden=!!key;$('work').hidden=!key;if(key)read().catch(function(e){say(why(e&&e.s),true)})}
-$('add').onsubmit=function(e){e.preventDefault();var n=$('name').value.trim().normalize('NFC');if(!n)return;if(names.indexOf(n)>=0){say(n+' is on the list already.');return}var p=print(n);write(names.concat([n]),strange.filter(function(x){return x!==p}),n+' is on the list.').then(function(){if(names.indexOf(n)>=0)$('name').value=''})};
-$('keyform').onsubmit=function(e){e.preventDefault();key=$('key').value.trim();if(!key)return;say('Trying the key',false,'say2');read().then(function(){try{localStorage.setItem(K,key)}catch(x){}$('key').value='';open_()}).catch(function(e){say(why(e&&e.s),true,'say2');key=''})};
-$('forget').onclick=function(){try{localStorage.removeItem(K)}catch(x){}key='';names=[];strange=[];sha=null;open_()};
+function say(t,bad){var e=$('say');e.textContent=t;e.className='k-say'+(bad?' bad':'')}
+function keep(){try{localStorage.setItem(K0,JSON.stringify(names))}catch(x){}}
+// what stands online now: asked of GitHub itself, which knows a change at once
+function read(){return fetch('https://api.github.com/repos/'+REPO+'/contents/keepers.txt?now='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}}).then(function(r){if(!r.ok)throw r.status;return r.text()}).catch(function(){return fetch('keepers.txt?now='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()})}).then(function(t){rows=t.split('\n').map(function(l){return l.trim()}).filter(function(l){return /^\d+ \d+$/.test(l)});draw()}).catch(function(){say('No connection just now.',true)})}
+function change(how,p){window.open('https://github.com/'+REPO+'/new/main?filename=change.txt&value='+encodeURIComponent(how+' '+p+'\n'),'_blank','noopener');say(how==='add'?'Press the green button on GitHub, then come back here.':'Press the green button on GitHub, then come back here.')}
+function typed(){var n=$('name').value.trim().normalize('NFC');if(!n){say('Type a name first.',true);return null}return n}
+function draw(){var u=$('list');u.textContent='';rows.forEach(function(p){var li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent=names[p]||'Somebody added on another device, '+p.split(' ')[0];b.className='k-b soft';b.textContent='Remove';b.setAttribute('aria-label','Remove '+s.textContent);b.onclick=function(){change('remove',p)};li.appendChild(s);li.appendChild(b);u.appendChild(li)});$('none').hidden=rows.length>0}
+$('add').onsubmit=function(e){e.preventDefault();var n=typed();if(!n)return;var p=print(n);names[p]=n;keep();if(rows.indexOf(p)>=0){draw();say(n+' is on the list already.');return}change('add',p)};
+$('off').onclick=function(){var n=typed();if(!n)return;var p=print(n);if(rows.indexOf(p)<0){say(n+' is not on the list.',true);return}change('remove',p)};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)read()});
 window.keepersPrint=print;
-try{key=localStorage.getItem(K)||''}catch(x){}
-open_();
+try{names=JSON.parse(localStorage.getItem(K0)||'{}')}catch(x){}
+read();
 })();
 </script></div>
 </body></html>
