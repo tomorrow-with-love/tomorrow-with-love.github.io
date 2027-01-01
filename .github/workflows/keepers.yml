@@ -1,0 +1,37 @@
+# Takes one change (change.txt: add 123 456, or remove 123 456) into keepers.txt.
+name: list
+on:
+  push:
+    branches: [main]
+    paths: [change.txt]
+permissions:
+  contents: write
+  pages: write
+concurrency: list
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: take the change in
+        run: |
+          python3 - <<'P'
+          import re
+          rows = [l.strip() for l in open('keepers.txt') if re.fullmatch(r'\d{1,10} \d{1,10}', l.strip())]
+          for l in open('change.txt', encoding='utf-8', errors='replace').read().splitlines()[:20]:
+              m = re.fullmatch(r'(add|remove) (\d{1,10} \d{1,10})', l.strip())
+              if not m: continue
+              rows = [r for r in rows if r != m[2]]
+              if m[1] == 'add': rows.append(m[2])
+          open('keepers.txt', 'w').write('keepers 1\n' + ''.join(r + '\n' for r in rows[:500]) + 'end\n')
+          P
+          rm change.txt
+          git config user.name keeper
+          git config user.email keeper@tomorrow-with-love.invalid
+          git add -A
+          git commit -q -m list
+          git push -q origin HEAD:main
+      - name: show it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
